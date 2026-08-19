@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Энциклопедия Веб-Разработки от А до Я</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Плавный переход при нажатии на ссылки */
+        }
+
+        /* Главная шапка-навигация по языкам */
+        header {
+            background-color: #1a1a1a;
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            border-bottom: 2px solid #333;
+            z-index: 1000;
+        }
+
+        .main-menu {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            overflow-x: auto;
+        }
+
+        .main-menu a {
+            color: #fff;
+            text-decoration: none;
+            background-color: #2a2a2a;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .main-menu a:hover {
+            background-color: #ff5555;
+            color: #fff;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Блоки разделов */
+        .section-block {
+            background-color: #181818;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 { color: #ff5555; font-size: 24px; text-align: center; }
+        h2 { color: #4da6ff; font-size: 20px; border-bottom: 1px solid #333; padding-bottom: 8px; }
+        h3 { color: #a6e22e; font-size: 16px; margin-top: 20px; }
+
+        /* Внутреннее подменю (список тегов/свойств) */
+        .sub-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #444;
+        }
+
+        .sub-menu a {
+            color: #4da6ff;
+            background-color: #222;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #333;
+        }
+
+        .sub-menu a:hover {
+            background-color: #4da6ff;
+            color: #121212;
+        }
+
+        /* Карточка отдельного тега/элемента */
+        .item-card {
+            background-color: #222;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4da6ff;
+        }
+
+        pre {
+            background-color: #000000;
+            color: #a6e22e;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        /* Выделение важной информации */
+        .important {
+            background-color: #2d1b1b;
+            border-left: 4px solid #ff5555;
+            padding: 8px 12px;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 13px;
+        }
+
+        .tip {
+            background-color: #1b2d1b;
+            border-left: 4px solid #a6e22e;
+            padding: 8px 12px;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Главное меню (Переключение между языками) -->
+    <header>
+        <div class="main-menu">
+            <a href="#html-section">🌐 HTML (Каркас)</a>
+            <a href="#css-section">🎨 CSS (Стили)</a>
+            <a href="#js-section">⚡ JavaScript (Логика)</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ================= HTML РАЗДЕЛ ================= -->
+        <div id="html-section" class="section-block">
+            <h1>Энциклопедия HTML Тегов</h1>
+            <p>Выбери нужный тег из списка, чтобы мгновенно перейти к его подробному разбору:</p>
+            
+            <div class="sub-menu">
+                <a href="#html-doctype">&lt;DOCTYPE&gt;</a>
+                <a href="#html-html">&lt;html&gt;</a>
+                <a href="#html-head">&lt;head&gt;</a>
+                <a href="#html-title">&lt;title&gt;</a>
+                <a href="#html-meta">&lt;meta&gt;</a>
+                <a href="#html-body">&lt;body&gt;</a>
+                <a href="#html-h1">&lt;h1&gt;-&lt;h6&gt;</a>
+                <a href="#html-p">&lt;p&gt;</a>
+                <a href="#html-br">&lt;br&gt;</a>
+                <a href="#html-hr">&lt;hr&gt;</a>
+                <a href="#html-b">&lt;b&gt; / &lt;strong&gt;</a>
+                <a href="#html-i">&lt;i&gt; / &lt;em&gt;</a>
+                <a href="#html-a">&lt;a&gt;</a>
+                <a href="#html-img">&lt;img&gt;</a>
+                <a href="#html-lists">&lt;ul&gt; &lt;ol&gt; &lt;li&gt;</a>
+                <a href="#html-div">&lt;div&gt; &lt;span&gt;</a>
+            </div>
+
+            <!-- Разбор тегов HTML -->
+            <div id="html-doctype" class="item-card">
+                <h3>&lt;!DOCTYPE html&gt; (Инструкция)</h3>
+                <p><b>Зачем нужен:</b> Говорит браузеру, что документ написан на современном HTML5.</p>
+                <p><b>Куда вставлять:</b> Строго самая первая строка в самом начале файла.</p>
+                <pre>&lt;!DOCTYPE html&gt;</pre>
+            </div>
+
+            <div id="html-html" class="item-card">
+                <h3>&lt;html&gt; (Корневой тег)</h3>
+                <p><b>Зачем нужен:</b> Главный контейнер, в который заворачивается абсолютно весь код сайта.</p>
+                <p><b>Куда вставлять:</b> Сразу после `<!DOCTYPE html>` и закрывает весь документ в самом конце.</p>
+                <pre>&lt;html lang="ru"&gt; ... &lt;/html&gt;</pre>
+            </div>
+
+            <div id="html-head" class="item-card">
+                <h3>&lt;head&gt; (Служебная зона)</h3>
+                <p><b>Зачем нужен:</b> Хранит техническую информацию, название вкладки и стили. На экране пользователя ничего из этого не видно.</p>
+                <p><b>Куда вставлять:</b> Сразу после открытия тега <code>&lt;html&gt;</code>.</p>
+                <pre>&lt;head&gt; ... &lt;/head&gt;</pre>
+            </div>
+
+            <div id="html-title" class="item-card">
+                <h3>&lt;title&gt; (Заголовок вкладки)</h3>
+                <p><b>Зачем нужен:</b> Задает текст, который отображается на вкладке браузера сверху.</p>
+                <p><b>Куда вставлять:</b> Внутри тега <code>&lt;head&gt;</code>.</p>
+                <pre>&lt;title&gt;Мой первый сайт&lt;/title&gt;</pre>
+            </div>
+
+            <div id="html-meta" class="item-card">
+                <h3>&lt;meta&gt; (Мета-тег)</h3>
+                <p><b>Зачем нужен:</b> Настраивает кодировку символов (чтобы не было «кракозябр» с русским языком) и адаптивность под экраны.</p>
+                <div class="important"><b>Важно:</b> Это одиночный тег, у него нет закрывающего аналога.</div>
+                <pre>&lt;meta charset="UTF-8"&gt;</pre>
+            </div>
+
+            <div id="html-body" class="item-card">
+                <h3>&lt;body&gt; (Видимая часть)</h3>
+                <p><b>Зачем нужен:</b> Главный контейнер для всего визуального контента сайта, который видит пользователь.</p>
+                <p><b>Куда вставлять:</b> Сразу после закрывающегося тега <code>&lt;/head&gt;</code>.</p>
+                <pre>&lt;body&gt; ... &lt;/body&gt;</pre>
+            </div>
+
+            <div id="html-h1" class="item-card">
+                <h3>&lt;h1&gt; – &lt;h6&gt; (Заголовки)</h3>
+                <p><b>Зачем нужен:</b> Создают заголовки разного размера. <code>&lt;h1&gt;</code> — самый крупный.</p>
+                <div class="important"><b>Важно:</b> Тег <code>&lt;h1&gt;</code> на странице должен быть только в одном экземпляре!</div>
+                <pre>&lt;h1&gt;Главный заголовок сайта&lt;/h1&gt;</pre>
+            </div>
+
+            <div id="html-p" class="item-card">
+                <h3>&lt;p&gt; (Абзац текста)</h3>
+                <p><b>Зачем нужен:</b> Создает блок обычного текста с отступами сверху и снизу.</p>
+                <p><b>Куда вставлять:</b> Внутри <code>&lt;body&gt;</code> для вывода статей и описаний.</p>
+                <pre>&lt;p&gt;Это обычный абзац текста.&lt;/p&gt;</pre>
+            </div>
+
+            <div id="html-br" class="item-card">
+                <h3>&lt;br&gt; (Перенос строки)</h3>
+                <p><b>Зачем нужен:</b> Разрывает текст и переносит его на новую строчку (без создания нового абзаца).</p>
+                <div class="important"><b>Важно:</b> Одиночный тег, закрывать не нужно.</div>
+                <pre>Первая строка &lt;br&gt; Вторая строка</pre>
+            </div>
+
+            <div id="html-hr" class="item-card">
+                <h3>&lt;hr&gt; (Горизонтальная линия)</h3>
+                <p><b>Зачем нужен:</b> Рисует на странице разделительную линию во всю ширину.</p>
+                <div class="important"><b>Важно:</b> Одиночный тег.</div>
+                <pre>&lt;hr&gt;</pre>
+            </div>
+
+            <div id="html-b" class="item-card">
+                <h3>&lt;b&gt; / &lt;strong&gt; (Жирный текст)</h3>
+                <p><b>Зачем нужен:</b> Делает выделенный текст жирным.</p>
+                <pre>&lt;b&gt;Этот текст будет жирным&lt;/b&gt;</pre>
+            </div>
+
+            <div id="html-i" class="item-card">
+                <h3>&lt;i&gt; / &lt;em&gt; (Курсив)</h3>
+                <p><b>Зачем нужен:</b> Наклоняет текст (курсив).</p>
+                <pre>&lt;i&gt;Этот текст написан курсивом&lt;/i&gt;</pre>
+            </div>
+
+            <div id="html-a" class="item-card">
+                <h3>&lt;a href="..."&gt; (Гиперссылка)</h3>
+                <p><b>Зачем нужен:</b> Создает ссылку для перехода на другие страницы или сайты.</p>
+                <div class="important"><b>Важно:</b> Обязательно требует атрибута <code>href="адрес"</code>.</div>
+                <pre>&lt;a href="https://google.com"&gt;Перейти в Google&lt;/a&gt;</pre>
+            </div>
+
+            <div id="html-img" class="item-card">
+                <h3>&lt;img src="..." alt="..."&gt; (Картинка)</h3>
+                <p><b>Зачем нужен:</b> Вставляет графические изображения на сайт.</p>
+                <div class="important"><b>Важно:</b> Одиночный тег! <code>src</code> — путь к файлу, <code>alt</code> — текст, если картинка не найдена.</div>
+                <pre>&lt;img src="photo.jpg" alt="Моя картинка"&gt;</pre>
+            </div>
+
+            <div id="html-lists" class="item-card">
+                <h3>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt; (Списки)</h3>
+                <p><b>Зачем нужен:</b> <code>&lt;ul&gt;</code> — маркированный список (точки), <code>&lt;ol&gt;</code> — нумерованный (цифры). А <code>&lt;li&gt;</code> — это отдельные пункты внутри них.</p>
+                <pre>&lt;ul&gt;
+    &lt;li&gt;Пункт первый&lt;/li&gt;
+    &lt;li&gt;Пункт второй&lt;/li&gt;
+&lt;/ul&gt;</pre>
+            </div>
+
+            <div id="html-div" class="item-card">
+                <h3>&lt;div&gt; и &lt;span&gt; (Контейнеры)</h3>
+                <p><b>Зачем нужен:</b> <code>&lt;div&gt;</code> — универсальный блочный контейнер для группировки элементов дизайна. <code>&lt;span&gt;</code> — строчный контейнер для точечного изменения кусочка текста.</p>
+                <pre>&lt;div&gt;
+    &lt;p&gt;Текст внутри блока div&lt;/p&gt;
+&lt;/div&gt;</pre>
+            </div>
+        </div>
+
+
+        <!-- ================= CSS РАЗДЕЛ ================= -->
+        <div id="css-section" class="section-block">
+            <h1>Энциклопедия CSS Свойств</h1>
+            <p>Выбери свойство для настройки дизайна:</p>
+            
+            <div class="sub-menu">
+                <a href="#css-bg">background-color</a>
+                <a href="#css-color">color</a>
+                <a href="#css-size">width / height</a>
+                <a href="#css-border">border & radius</a>
+                <a href="#css-padding">padding & margin</a>
+                <a href="#css-font">font properties</a>
+                <a href="#css-align">text-align</a>
+                <a href="#css-flex">display: flex</a>
+            </div>
+
+            <div id="css-bg" class="item-card">
+                <h3>background-color</h3>
+                <p><b>Зачем нужен:</b> Меняет фоновый цвет элемента или всей страницы.</p>
+                <div class="tip"><b>Куда вставлять:</b> Внутри фигурных скобок стилей (например, внутри <code>body { ... }</code>).</div>
+                <pre>body {
+    background-color: #121212;
+}</pre>
+            </div>
+
+            <div id="css-color" class="item-card">
+                <h3>color</h3>
+                <p><b>Зачем нужен:</b> Меняет цвет текста.</p>
+                <pre>p {
+    color: #ffffff;
+}</pre>
+            </div>
+
+            <div id="css-size" class="item-card">
+                <h3>width / height</h3>
+                <p><b>Зачем нужен:</b> Задают ширину (width) и высоту (height) блоков в пикселях или процентах.</p>
+                <pre>div {
+    width: 300px;
+    height: 150px;
+}</pre>
+            </div>
+
+            <div id="css-border" class="item-card">
+                <h3>border & border-radius</h3>
+                <p><b>Зачем нужен:</b> Создает рамку вокруг элемента и скругляет ее углы.</p>
+                <pre>div {
+    border: 2px solid #ff5555;
+    border-radius: 8px;
+}</pre>
+            </div>
+
+            <div id="css-padding" class="item-card">
+                <h3>padding & margin</h3>
+                <p><b>Зачем нужен:</b> <code>padding</code> — внутренний отступ («воздух» внутри блока). <code>margin</code> — внешний отступ (расстояние до других элементов).</p>
+                <pre>div {
+    padding: 15px;
+    margin: 20px;
+}</pre>
+            </div>
+
+            <div id="css-font" class="item-card">
+                <h3>font-family, size, weight</h3>
+                <p><b>Зачем нужен:</b> Управляют шрифтами: семейство шрифта, его размер и жирность.</p>
+                <pre>h1 {
+    font-family: sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+}</pre>
+            </div>
+
+            <div id="css-align" class="item-card">
+                <h3>text-align</h3>
+                <p><b>Зачем нужен:</b> Выравнивает текст (left — по левому краю, center — по центру, right — по правому).</p>
+                <pre>h1 {
+    text-align: center;
+}</pre>
+            </div>
+
+            <div id="css-flex" class="item-card">
+                <h3>display: flex & gap</h3>
+                <p><b>Зачем нужен:</b> Превращает блок в гибкий контейнер для выстраивания элементов в ряд, а <code>gap</code> делает между ними отступы.</p>
+                <pre>.menu {
+    display: flex;
+    gap: 15px;
+}</pre>
+            </div>
+        </div>
+
+
+        <!-- ================= JAVASCRIPT РАЗДЕЛ ================= -->
+        <div id="js-section" class="section-block">
+            <h1>Энциклопедия JavaScript Команд</h1>
+            <p>Выбери команду для настройки логики и интерактива:</p>
+            
+            <div class="sub-menu">
+                <a href="#js-alert">alert()</a>
+                <a href="#js-console">console.log()</a>
+                <a href="#js-dom">getElementById()</a>
+                <a href="#js-html">.innerHTML</a>
+                <a href="#js-vars">let / const</a>
+                <a href="#js-func">function</a>
+                <a href="#js-click">onclick</a>
+            </div>
+
+            <div id="js-alert" class="item-card">
+                <h3>alert()</h3>
+                <p><b>Зачем нужен:</b> Вызывает всплывающее системное окно в браузере с текстом.</p>
+                <pre>alert('Привет, мир!');</pre>
+            </div>
+
+            <div id="js-console" class="item-card">
+                <h3>console.log()</h3>
+                <p><b>Зачем нужен:</b> Выводит отладочную информацию в скрытую консоль разработчика.</p>
+                <pre>console.log('Код запущен успешно');</pre>
+            </div>
+
+            <div id="js-dom" class="item-card">
+                <h3>document.getElementById()</h3>
+                <p><b>Зачем нужен:</b> Находит на странице нужный HTML-элемент по его уникальному ID.</p>
+                <pre>let block = document.getElementById('my-title');</pre>
+            </div>
+
+            <div id="js-html" class="item-card">
+                <h3>.innerHTML</h3>
+                <p><b>Зачем нужен:</b> Меняет содержимое HTML-элемента «на лету» прямо во время работы сайта.</p>
+                <pre>document.getElementById('text').innerHTML = 'Новый текст!';</pre>
+            </div>
+
+            <div id="js-vars" class="item-card">
+                <h3>let и const (Переменные)</h3>
+                <p><b>Зачем нужен:</b> <code>let</code> создает переменную, значение которой можно менять. <code>const</code> создает постоянную константу.</p>
+                <pre>let score = 10;
+const siteTitle = 'Шпаргалка';</pre>
+            </div>
+
+            <div id="js-func" class="item-card">
+                <h3>function (Функции)</h3>
+                <p><b>Зачем нужен:</b> Создает блок кода (мини-программу), которая выполнится при вызове.</p>
+                <pre>function sayHi() {
+    alert('Кнопка сработала!');
+}</pre>
+            </div>
+
+            <div id="js-click" class="item-card">
+                <h3>onclick (Событие клика)</h3>
+                <p><b>Зачем нужен:</b> Следит за нажатием мышкой по кнопке и запускает нужный код.</p>
+                <pre>&lt;button onclick="sayHi()"&gt;Нажми меня&lt;/button&gt;</pre>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+                                         </html>
+                                                   
